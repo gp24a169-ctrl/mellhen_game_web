@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Melhen Dream Shepherd</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main id="app" class="shell">
+      <section class="game-frame">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Melhen Dream Shepherd</p>
+            <h1>夢の羊飼い</h1>
+          </div>
+          <div class="status-strip" aria-label="ステータス">
+            <span id="clock">22:30</span>
+            <span id="floor">1F</span>
+            <span id="score">Score 0</span>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="game" width="960" height="640" aria-label="ゲーム画面"></canvas>
+          <div id="overlay" class="overlay is-visible">
+            <div class="panel">
+              <p class="eyebrow">bedroom setup</p>
+              <h2>寝る前の支度を選ぶ</h2>
+              <p class="lead">
+                羊の数は「寝つきの良さ」。犬は狼を追い払い、キャンディは夢の住人と仲良くなるための供え物。
+              </p>
+              <div class="choice-grid">
+                <button data-dream="soft">
+                  <strong>ふわふわの夢</strong>
+                  <span>羊多め・狼少なめ。まず遊ぶならこれ。</span>
+                </button>
+                <button data-dream="moon">
+                  <strong>月明かりの夢</strong>
+                  <span>標準難易度。素材と羊の誘導が大事。</span>
+                </button>
+                <button data-dream="nightmare">
+                  <strong>悪夢の入口</strong>
+                  <span>狼が強い。怖さと緊張感を強めた挑戦。</span>
+                </button>
+              </div>
+              <div class="gallery" id="gallery"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hud">
+          <div class="hud-card">
+            <h2>行動</h2>
+            <div class="button-row">
+              <button id="waitBtn">待機</button>
+              <button id="barkBtn">犬笛</button>
+              <button id="buildBtn">小屋</button>
+              <button id="feedBtn">供え物</button>
+            </div>
+          </div>
+          <div class="hud-card">
+            <h2>夢の袋</h2>
+            <div id="inventory" class="inventory"></div>
+          </div>
+          <div class="hud-card log-card">
+            <h2>夢日記</h2>
+            <ol id="log" class="log"></ol>
+          </div>
+          <div class="hud-card controls">
+            <h2>操作</h2>
+            <p>移動: WASD / 矢印　決定: Space　待機: .　犬笛: B　小屋: H　供え物: F　リスタート: R</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>

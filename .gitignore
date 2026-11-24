@@ -1,0 +1,7 @@
+server.log
+server.err.log
+logs/
+logs_gen*.txt
+assets/raw_old/
+assets/raw/
+node_modules/

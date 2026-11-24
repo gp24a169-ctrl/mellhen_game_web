@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "yumehitsuji", "runtimeExecutable": "node", "runtimeArgs": ["scripts/server.mjs"], "port": 4173 }
+  ]
+}

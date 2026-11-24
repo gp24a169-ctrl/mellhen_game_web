@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ゆめひつじ — Melhen Dream Shepherd</title>
+    <link rel="icon" href="assets/icons/star.png" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div id="stage" class="stage">
+      <canvas id="board"></canvas>
+
+      <!-- ゲーム中 HUD -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-floor panel">
+          <div class="clock-wrap"><canvas id="clockFace" width="120" height="120"></canvas></div>
+          <div class="floor-text">
+            <div class="floor-no" id="floorNo">1F</div>
+            <div class="floor-name" id="floorName">ひつじが丘</div>
+            <div class="night-bar"><div class="night-fill" id="nightFill"></div><span id="timeText">22:30</span></div>
+          </div>
+        </div>
+
+        <div class="hud-res panel">
+          <div class="res" title="羊（ライフ）"><img data-sprite="sheep" alt="" /><b id="sheepN">0</b></div>
+          <div class="res" title="キャンディ"><img data-icon="candy" alt="" /><b id="candyN">0</b></div>
+          <div class="res" title="星のかけら"><img data-icon="star" alt="" /><b id="shardN">0/2</b></div>
+          <div class="res depth" title="夢の深さ（100で目覚められなくなる）">
+            <img data-icon="moondrop" alt="" />
+            <div class="depth-bar"><div class="depth-fill" id="depthFill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-bag panel">
+          <div class="mats" id="mats"></div>
+          <div class="items" id="items"></div>
+        </div>
+
+        <div class="hud-diary panel" id="diary">
+          <div class="diary-head">夢日記 <button class="mini" id="diaryToggle" title="ひらく／とじる">▾</button></div>
+          <ol id="log"></ol>
+        </div>
+
+        <div class="hud-dice" id="diceArea">
+          <div class="dice-row">
+            <div class="die num" id="dieNum"><span>?</span></div>
+            <div class="die dream" id="dieDream"><span>?</span></div>
+          </div>
+          <div class="steps" id="stepsLeft"></div>
+          <button class="roll-btn" id="rollBtn">ダイスをふる<small>Space</small></button>
+        </div>
+
+        <div class="hud-tools">
+          <button class="mini round" id="soundBtn" title="サウンド">♪</button>
+          <button class="mini round" id="helpBtn" title="遊び方">？</button>
+          <button class="mini round" id="menuBtn" title="メニュー">≡</button>
+        </div>
+      </div>
+
+      <div id="tooltip" class="tooltip hidden"></div>
+      <div id="banner" class="banner"></div>
+      <div id="toast" class="toast"></div>
+
+      <!-- 画面（タイトル・寝室・夢日記・エンディング・遷移） -->
+      <div id="screen" class="screen"></div>
+      <!-- モーダル（出来事・遭遇・店など） -->
+      <div id="modal" class="modal-layer hidden"></div>
+      <div id="fade" class="fade"></div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+{
+ "style": "Art style: soft dreamy Japanese picture-book illustration, yume-kawaii pastel palette (baby pink, lavender, cream, mint, pale sky blue), gentle watercolor and gouache texture, thin warm-brown line art, cute but slightly fragile and melancholic atmosphere, high quality, highly detailed.",
+ "spriteRule": "Single character only, full body including feet, centered, generous empty margin around it, nothing touching the edges. Background: flat solid pure magenta #FF00FF everywhere, no gradient, no floor, no ground shadow, no text, no logo, no border, no extra objects.",
+ "bgRule": "Wide 16:9 landscape illustration, no text, no letters, no logos, no UI, no watermark.",
+ "boardRule": "Top-down bird's-eye view game board background for a board game, seen from directly above with a very slight tilt. Wide 16:9. Leave the central 70 percent of the image as fairly open, gently textured ground with NO roads, NO paths, NO stepping stones and NO characters, scenery and decorations concentrated near the edges. No text, no letters, no UI.",
+ "items": [
+  {
+   "id": "title",
+   "kind": "bg",
+   "out": "bg/title",
+   "prompt": "Title key art for a fairy-tale dream game: a little girl in cream sheep-hood pajamas sleeping curled on a pink cloud, fluffy sheep jumping one by one over a small wooden fence that floats in a starry pastel-pink and lavender night sky, a huge soft crescent moon, floating candies and stars, a tiny wolf silhouette peeking from the bottom corner. Keep the top-center third empty sky for a logo.",
+   "ref": "mel"
+  },
+  {
+   "id": "bedroom",
+   "kind": "bg",
+   "out": "bg/bedroom",
+   "prompt": "A cozy pastel girl's bedroom at night seen from the front: a bed with frilly pink blankets and a big plush sheep body pillow, a nightstand with a softly glowing smartphone and a mug of warm milk, an alarm clock showing 22:30, a round window with the moon and stars, a small bookshelf with a hand-bound dream diary, fairy lights, a warm lamp glow. No people."
+  },
+  {
+   "id": "floor1",
+   "kind": "board",
+   "out": "bg/floor1",
+   "prompt": "Theme: 'Counting-Sheep Hills' at dusk. Rolling pastel green hills with tiny wooden fences, clover and pink flowers, soft lavender twilight lighting, little haystacks and a sheep pen near the edges, fireflies."
+  },
+  {
+   "id": "floor2",
+   "kind": "board",
+   "out": "bg/floor2",
+   "prompt": "Theme: 'Midnight Ballroom Garden' inspired by a glass-slipper fairy tale (original design). Moonlit palace garden with checkered marble tiles, pumpkin patches, rose hedges, glass staircases and a large clock tower near the top edge, silver-blue and pink night lighting, sparkles."
+  },
+  {
+   "id": "floor3",
+   "kind": "board",
+   "out": "bg/floor3",
+   "prompt": "Theme: 'Village of the Three Little Houses' (original design). Windy pastel countryside with a straw hut, a wooden cottage and a brick house placed near the edges, wheat fields, swirling wind lines, windmills, cloudy pink night sky."
+  },
+  {
+   "id": "floor4",
+   "kind": "board",
+   "out": "bg/floor4",
+   "prompt": "Theme: 'Candy Forest' (original design inspired by a breadcrumb fairy tale). Forest of lollipop trees, cotton-candy bushes, a melted chocolate stream, cookie stones, a distant gingerbread house near the top edge, slightly eerie purple-pink fog."
+  },
+  {
+   "id": "floor5",
+   "kind": "board",
+   "out": "bg/floor5",
+   "prompt": "Theme: 'Stormy Night Valley before Dawn'. A rainy mountain valley with deep blue and violet storm clouds, gentle lightning, puddles reflecting light, a small rope bridge and a stone shrine near the edges, the far top edge glowing with the first pastel pink light of dawn."
+  },
+  {
+   "id": "mel",
+   "kind": "sprite",
+   "out": "sprites/mel",
+   "prompt": "The heroine: an original 12-year-old girl named Mel, wavy shoulder-length pastel strawberry-pink hair, big gentle violet eyes, wearing fluffy cream pajamas with a hood that has little sheep ears and pink ribbons, bunny-soft slippers, holding a small shepherd's crook topped with a golden crescent moon and star. Standing, 3/4 view facing right, kind and brave expression."
+  },
+  {
+   "id": "sheep",
+   "kind": "sprite",
+   "out": "sprites/sheep",
+   "prompt": "A round fluffy cream-white dream sheep with cloud-like wool, small cocoa-brown face and legs, rosy pink cheeks, sleepy happy eyes, a tiny pink ribbon on one ear. 3/4 view facing right."
+  },
+  {
+   "id": "lamb",
+   "kind": "sprite",
+   "out": "sprites/lamb",
+   "prompt": "A tiny lost lamb with very fluffy pale pink-cream wool, a small golden bell on a blue ribbon around its neck, teary big eyes, looking a little lonely. 3/4 view facing right."
+  },
+  {
+   "id": "goat",
+   "kind": "sprite",
+   "out": "sprites/goat",
+   "prompt": "A wise old traveling goat merchant standing on hind legs, long white beard, round spectacles, a patchwork cloak, carrying a big backpack full of jars, ribbons and candies, holding a warm lantern. Friendly. 3/4 view facing left."
+  },
+  {
+   "id": "dog",
+   "kind": "sprite",
+   "out": "sprites/dog",
+   "prompt": "A loyal black-and-white border collie sheepdog with fluffy fur, a pink scarf and a star-shaped golden tag on its collar, alert and brave pose with one paw raised. 3/4 view facing right."
+  },
+  {
+   "id": "wolf",
+   "kind": "sprite",
+   "out": "sprites/wolf",
+   "prompt": "A slender grey storybook wolf, mischievous grin, golden eyes, fluffy tail, slightly hunched sneaky pose, cute but a little menacing, a torn purple scarf. 3/4 view facing left."
+  },
+  {
+   "id": "wolf_nightmare",
+   "kind": "sprite",
+   "out": "sprites/wolf_nightmare",
+   "prompt": "A nightmare wolf made of shadow, inky black and deep violet smoke-like fur with drifting wisps, glowing red eyes, sharp silhouette, crouched to pounce. Scary but not gory, no blood. 3/4 view facing left."
+  },
+  {
+   "id": "wolf_white",
+   "kind": "sprite",
+   "out": "sprites/wolf_white",
+   "prompt": "A sacred white wolf spirit, pure snow-white fur with pale blue swirl markings, calm gentle eyes, a red-and-white braided shrine rope tied around its neck with paper streamers, glowing faintly, majestic sitting pose. 3/4 view facing left."
+  },
+  {
+   "id": "wolf_big",
+   "kind": "sprite",
+   "out": "sprites/wolf_big",
+   "prompt": "A huge chubby big bad wolf boss wearing a patched brown overcoat and a bowler hat, cheeks puffed up about to blow a powerful gust of wind, comedic and intimidating. 3/4 view facing left."
+  },
+  {
+   "id": "baku",
+   "kind": "sprite",
+   "out": "sprites/baku",
+   "prompt": "A cute deformed baku (mythical dream-eating tapir), round chubby pastel lavender body with a short curled trunk, cream belly, little star and moon patterns on its back, sleepy half-closed eyes, a nightcap. 3/4 view facing left."
+  },
+  {
+   "id": "witch",
+   "kind": "sprite",
+   "out": "sprites/witch",
+   "prompt": "A candy witch: tall young woman in a dark plum dress with frilly candy-striped apron, a very tall pointed hat decorated with macarons, lollipops and frosting, holding a giant lollipop wand, an ambiguous sweet smile that feels a little dangerous. 3/4 view facing left."
+  },
+  {
+   "id": "mirror_mel",
+   "kind": "sprite",
+   "out": "sprites/mirror_mel",
+   "prompt": "An eerie mirror-world double of a 12-year-old girl in sheep-hood pajamas, with pale icy-blue hair, colorless lavender pajamas, hollow sparkling silver eyes, a faint crack line across her cheek like glass, holding an ornate hand mirror, standing still. 3/4 view facing left."
+  },
+  {
+   "id": "icons",
+   "kind": "sheet",
+   "out": "icons",
+   "grid": [
+    4,
+    4
+   ],
+   "names": [
+    "straw",
+    "wood",
+    "brick",
+    "sugar",
+    "candy",
+    "whistle",
+    "slipper",
+    "pumpkin",
+    "crumbs",
+    "lantern",
+    "mirror",
+    "star",
+    "moondrop",
+    "milk",
+    "pillow",
+    "bell"
+   ],
+   "prompt": "A game item icon sheet: a 4 columns x 4 rows grid of 16 separate item icons, each icon centered in its own cell with plenty of empty space between icons, nothing overlapping, all icons the same size. Row 1: a tied bundle of golden straw, a stack of wooden planks, a stack of red bricks, a pile of pastel sugar cubes. Row 2: a wrapped pink swirl candy, a silver dog whistle with a ribbon, a sparkling glass slipper, a small orange pumpkin. Row 3: a little pile of bread crumbs on a leaf, a warm glowing lantern, a jagged shard of a mirror, a golden five-pointed star shard. Row 4: a crescent-moon shaped blue gem drop, a mug of warm milk with steam, a fluffy pink pillow, a small golden shepherd's bell. Same soft pastel picture-book style for all icons, thin brown outline. Background: flat solid pure magenta #FF00FF everywhere, no grid lines, no text, no labels, no shadows."
+  },
+  {
+   "id": "end_dawn",
+   "kind": "cg",
+   "out": "cg/end_dawn",
+   "prompt": "Ending illustration: at dawn a tall glowing door made of morning light stands on a hill, the girl in sheep-hood pajamas turns back and waves goodbye, a flock of fluffy sheep and a border collie see her off, pink and gold sunrise, petals floating. Warm, bittersweet and hopeful.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_tea",
+   "kind": "cg",
+   "out": "cg/end_tea",
+   "prompt": "Ending illustration: a peaceful midnight picnic tea party on a meadow under the moon, fluffy sheep and grey wolves sitting together at a lace tablecloth sharing cakes and tea, the girl in sheep-hood pajamas pouring tea, a white wolf spirit and a border collie nearby, lanterns, everyone smiling. Gentle and heartwarming.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_candy",
+   "kind": "cg",
+   "out": "cg/end_candy",
+   "prompt": "Ending illustration: a magnificent finished candy house made of cookies, frosting, macarons and stained-glass candy windows glowing at sunrise, the girl in sheep-hood pajamas and her sheep peeking happily from the door and windows, sugar sparkles in the air. Sweet and joyful.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_captured",
+   "kind": "cg",
+   "out": "cg/end_captured",
+   "prompt": "Ending illustration: the girl in sheep-hood pajamas sleeping peacefully curled among fluffy sheep on an endless sea of pink clouds, soft satin ribbons gently wrapping around her like a cocoon, a cute lavender baku watching over her, a stopped clock floating nearby. Beautiful, dreamy and quietly sad, as if she will never wake up.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_redmoon",
+   "kind": "cg",
+   "out": "cg/end_redmoon",
+   "prompt": "Ending illustration: a dark forest clearing under a gigantic blood-red moon, many shadow wolves with glowing red eyes standing in silhouette around the edges, in the center only a dropped shepherd's crook with a crescent moon tip and a single fluffy slipper on the grass. Horror atmosphere, very tense, but no gore and no blood."
+  },
+  {
+   "id": "end_lost",
+   "kind": "cg",
+   "out": "cg/end_lost",
+   "prompt": "Ending illustration: a foggy grey-lavender meadow with empty broken fences, the girl in sheep-hood pajamas sitting alone hugging her knees and crying softly, a single small golden sheep bell lying in the grass in front of her, faint ghostly outlines of sheep fading into the fog. Lonely and melancholic.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_daydream",
+   "kind": "cg",
+   "out": "cg/end_daydream",
+   "prompt": "Ending illustration: a bright sunny afternoon, the heroine Mel (pink hair, sheep-hood pajamas) dozing at a desk by a window in a sunlit room that gently melts into blue sky and cumulus clouds, fluffy sheep floating like balloons through the window, paper airplanes and dandelion fluff. Bright, airy, nostalgic summer daydream.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_swapped",
+   "kind": "cg",
+   "out": "cg/end_swapped",
+   "prompt": "Ending illustration: in a pastel bedroom in the morning, a girl with pale icy-blue hair and hollow silver eyes sits up in bed smiling too perfectly, while on the nightstand an ornate hand mirror shows the real heroine Mel (pastel pink hair, violet eyes, cream sheep-hood pajamas) in sheep-hood pajamas trapped inside, pressing her hands against the glass. Eerie, unsettling, psychological horror but cute art style, no gore. The double has the same face and pajamas as Mel but icy-blue hair and silver eyes.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_morning",
+   "kind": "cg",
+   "out": "cg/end_morning",
+   "prompt": "Ending illustration: an ordinary calm morning, the heroine Mel (pastel pink hair, cream sheep-hood pajamas) stretching and yawning in her bed as soft sunlight pours through the curtains, an alarm clock showing 6:00, a plush sheep pillow beside her, a dream diary open on the nightstand. Peaceful slice-of-life.",
+   "ref": "mel"
+  },
+  {
+   "id": "end_chaos",
+   "kind": "cg",
+   "out": "cg/end_chaos",
+   "prompt": "Ending illustration: the dream world and the real world merging into surreal chaos, a modern city street at sunrise melting into candy and clouds, giant fluffy sheep walking between buildings, floating glowing smartphone screens, upside-down clocks, the girl in sheep-hood pajamas standing at a crosswalk looking around in wonder. Surreal, colorful, slightly unsettling.",
+   "ref": "mel"
+  }
+ ],
+ "hero": "IMPORTANT character consistency: the girl in this picture is the heroine Mel and must look exactly like the attached reference image: a 12-year-old girl with wavy shoulder-length pastel strawberry-pink hair (never brown), big gentle violet eyes, fluffy cream pajamas with a hood that has little sheep ears and pink ribbons, soft cream slippers, and (when holding something) a small shepherd's crook topped with a golden crescent moon and star. Same face, same hair color, same outfit as the reference."
+}
