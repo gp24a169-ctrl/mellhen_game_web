@@ -138,7 +138,25 @@ export const SPACES = {
   witch: { name: "お菓子の家の土台", color: "#ffd9e8", ring: "#c5487a", desc: "お菓子の家を建てる" },
   den: { name: "狼の巣", color: "#d9cce6", ring: "#5d4a78", desc: "狼が眠るところ" },
   door: { name: "夢の扉", color: "#fff0fb", ring: "#d77fc0", desc: "星のかけらが揃えば開く" },
+  gift: { name: "おくりもの", color: "#fff1c9", ring: "#e0a43a", desc: "アイテムがひとつもらえる（一度だけ）" },
 };
+
+/**
+ * 分かれ道の種類。chord = 内側の近道、ほかは外まわりの小道。
+ * weights: 道の上のマスの出やすさ / extra: ループより何マス長いか / gift: おくりものマスを置く
+ */
+export const ROUTES = {
+  loop: { name: "いつもの道", color: "rgba(230,160,190,0.75)", fill: "rgba(255,248,238,0.95)" },
+  chord: { name: "近道", hint: "近いけれど、何が出るかはわからない", color: "rgba(160,130,220,0.75)", fill: "rgba(240,232,255,0.95)" },
+  flower: { name: "花の小道", hint: "少し遠まわり。キャンディが多い", extra: 1, weights: { clover: 60, event: 20, mat: 20 }, color: "rgba(95,179,138,0.8)", fill: "rgba(232,250,238,0.95)" },
+  junk: { name: "がらくた道", hint: "家の素材がたくさん落ちている", extra: 0, weights: { mat: 60, clover: 25, event: 15 }, color: "rgba(211,156,78,0.85)", fill: "rgba(255,243,224,0.95)" },
+  night: { name: "悪夢の小道", hint: "悪い夢が多い。そのかわり、おくりものが眠っている", extra: 0, weights: { red: 50, event: 35, clock: 15 }, gift: true, color: "rgba(192,80,111,0.8)", fill: "rgba(250,226,234,0.95)" },
+  mystery: { name: "ふしぎの小道", hint: "夢の出来事と、ゆがんだ時計", extra: 0, weights: { event: 55, clover: 25, clock: 20 }, color: "rgba(122,99,201,0.8)", fill: "rgba(236,230,255,0.95)" },
+};
+export const LANE_ROUTES = ["flower", "junk", "night", "mystery"];
+
+/** おくりものマスから出るアイテム */
+export const GIFT_ITEMS = ["whistle", "lantern", "crumbs", "milk", "pillow", "bell", "moondrop"];
 
 export const ENDINGS = {
   dawn: { title: "夜明けの見送り", cg: "end_dawn", order: 1,

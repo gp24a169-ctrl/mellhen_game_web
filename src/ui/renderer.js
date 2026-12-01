@@ -1,6 +1,14 @@
 // 盤面・コマ・演出の Canvas 描画
 import { IMG, FACES_RIGHT } from "./assets.js";
-import { SPACES, WOLF_KINDS, SHELTERS } from "../engine/data.js";
+import { SPACES, WOLF_KINDS, SHELTERS, ROUTES } from "../engine/data.js";
+import { routeInfo } from "../engine/board.js";
+
+/** 辺の道の種類（ループどうしならいつもの道、片方が分岐ならその分岐） */
+const edgeRoute = (a, d) => {
+  const key = (n) => n.route || (n.loop ? "loop" : "chord");
+  const ka = key(a);
+  return ROUTES[ka !== "loop" ? ka : key(d)] || ROUTES.loop;
+};
 
 const W = 1600;
 const H = 900;
@@ -19,7 +27,10 @@ export function createRenderer(canvas) {
   const flock = [];
   const parts = [];
   let shakeT = 0;
-  let flash = 0;
+  let flash = 0; // 画面の白み（0..1）。急な点滅にならないようゆっくり上下させる
+  let flashTarget = 0;
+  let nextThunder = 18; // 次の遠雷までの秒数
+  const reduceMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let forkCands = null;
   let forkResolve = null;
   let hoverNode = null;
@@ -80,14 +91,13 @@ export function createRenderer(canvas) {
       line(c, a.x, a.y + 5, d.x, d.y + 5);
     }
     for (const [a, d] of edges) {
-      const chord = !a.loop || !d.loop;
-      c.strokeStyle = chord ? "rgba(240,232,255,0.95)" : "rgba(255,248,238,0.95)";
+      c.strokeStyle = edgeRoute(a, d).fill;
       c.lineWidth = 24;
       line(c, a.x, a.y, d.x, d.y);
     }
     c.setLineDash([3, 12]);
     for (const [a, d] of edges) {
-      c.strokeStyle = !a.loop || !d.loop ? "rgba(160,130,220,0.7)" : "rgba(230,160,190,0.75)";
+      c.strokeStyle = edgeRoute(a, d).color;
       c.lineWidth = 5;
       line(c, a.x, a.y, d.x, d.y);
     }
@@ -233,6 +243,22 @@ export function createRenderer(canvas) {
           c.fill();
         }
         break;
+      case "gift": {
+        // リボンつきの箱
+        c.fillStyle = "#f7a8c4";
+        c.fillRect(x - 12, y - 6, 24, 18);
+        c.fillStyle = "#f28bb0";
+        c.fillRect(x - 14, y - 11, 28, 7);
+        c.fillStyle = "#fff6c8";
+        c.fillRect(x - 3, y - 11, 6, 23);
+        c.strokeStyle = "#e0a43a";
+        c.lineWidth = 3;
+        c.beginPath();
+        c.ellipse(x - 6, y - 15, 6, 4, -0.5, 0, Math.PI * 2);
+        c.ellipse(x + 6, y - 15, 6, 4, 0.5, 0, Math.PI * 2);
+        c.stroke();
+        break;
+      }
       case "start":
         c.fillStyle = "#e9b949";
         c.beginPath();
@@ -422,7 +448,12 @@ export function createRenderer(canvas) {
     }
     if (fk === "floor5") {
       for (let i = 0; i < 5; i++) parts.push({ kind: "rain", x: Math.random() * (W + 300), y: -20, vx: -5, vy: 22 + Math.random() * 8, life: 0, max: 1.2, color: "rgba(200,210,255,0.35)" });
-      if (Math.random() < 0.004) flash = 1;
+      // 遠雷：20〜40秒に一度、ほんのり明るくなるだけ（点滅させない）
+      nextThunder -= dt;
+      if (nextThunder <= 0) {
+        nextThunder = 20 + Math.random() * 20;
+        if (!reduceMotion) flashTarget = 1;
+      }
     }
   }
 
@@ -764,15 +795,32 @@ export function createRenderer(canvas) {
 
   function drawFork(c) {
     if (!forkCands) return;
+    const placed = [];
     forkCands.forEach((id, i) => {
       const p = nodePos(id);
       const pulse = 1 + Math.sin(time * 6) * 0.12;
-      c.strokeStyle = hoverNode === id ? "#ffffff" : "#ff8fb8";
+      const info = routeInfo(state.board, id);
+      const col = ROUTES[info.key]?.color || "#ff8fb8";
+      c.strokeStyle = hoverNode === id ? "#ffffff" : col.replace(/[\d.]+\)$/, "1)");
       c.lineWidth = 6;
       c.beginPath();
       c.arc(p.x, p.y, 40 * pulse, 0, Math.PI * 2);
       c.stroke();
-      bubble(c, p.x, p.y - 58, `${i + 1}`);
+      const label = info.key === "loop" ? `${i + 1} ${info.name}` : `${i + 1} ${info.name}・${info.len}マス`;
+      // ラベルはメルから見てマスの向こう側に出す（分かれた道どうしで離れる）
+      const from = nodePos(state.girl.node);
+      let dx = p.x - from.x;
+      let dy = p.y - from.y;
+      const l = Math.hypot(dx, dy) || 1;
+      dx /= l;
+      dy /= l;
+      let x = p.x + dx * 78;
+      let y = p.y + dy * 60 - 8;
+      if (placed.some((q) => Math.abs(q.x - x) < 170 && Math.abs(q.y - y) < 30)) y += dy >= 0 ? 34 : -34;
+      x = Math.max(110, Math.min(W - 110, x));
+      y = Math.max(24, Math.min(H - 24, y));
+      placed.push({ x, y });
+      bubble(c, x, y, label);
     });
   }
 
@@ -790,7 +838,7 @@ export function createRenderer(canvas) {
     }
     if (state.mods?.nightmare) drawEyes(c);
     if (flash > 0) {
-      c.fillStyle = `rgba(230,235,255,${flash * 0.6})`;
+      c.fillStyle = `rgba(230,235,255,${flash * 0.16})`;
       c.fillRect(0, 0, W, H);
     }
   }
@@ -825,7 +873,11 @@ export function createRenderer(canvas) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     time += dt;
-    flash = Math.max(0, flash - dt * 3);
+    // 0.4秒かけて明るくなり、1.5秒かけて戻る
+    if (flashTarget > 0) {
+      flash = Math.min(flashTarget, flash + dt * 2.5);
+      if (flash >= flashTarget) flashTarget = 0;
+    } else flash = Math.max(0, flash - dt * 0.7);
     if (state && state.board) {
       if (state.board !== boardRef) {
         boardRef = state.board;
@@ -995,7 +1047,7 @@ export function createRenderer(canvas) {
       shakeT = t;
     },
     flash() {
-      flash = 1;
+      if (!reduceMotion) flashTarget = 1;
     },
     pickNode(cands) {
       forkCands = cands;

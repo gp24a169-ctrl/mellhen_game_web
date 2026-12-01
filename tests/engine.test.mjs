@@ -85,7 +85,10 @@ function playBot(seed, setup, policy = "greedy", mode = "normal") {
     let entered = false;
     for (let i = 0; i < r.num && !s.ending; i++) {
       const opts = G.nextOptions(s);
-      const o = G.stepGirl(s, opts[(seed + i) % opts.length]);
+      // 分かれ道では星（そろっていれば扉）に近いほうへ。同じなら交互に
+      const goal = s.star ?? s.board.door;
+      const ranked = opts.map((id, k) => ({ id, d: forwardDistance(s.board, id, goal) + (((seed + i + k) % 2) * 0.5) })).sort((x, y) => x.d - y.d);
+      const o = G.stepGirl(s, ranked[0].id);
       if (o.asks.some((a) => a.kind === "door")) {
         G.enterDoor(s);
         entered = true;
@@ -123,5 +126,27 @@ test("daydream mode ends in daydream", () => {
   for (let seed = 1; seed < 30; seed++) {
     const s = playBot(seed, SETUPS[0], "kind", "daydream");
     assert.equal(s.ending, "daydream");
+  }
+});
+
+test("branches: every board has several forks, route info and stop offers work", async () => {
+  const { routeInfo } = await import("../src/engine/board.js");
+  for (let seed = 1; seed < 60; seed++) {
+    const s = G.createRun({ setup: {}, seed });
+    const b = s.board;
+    const forks = b.nodes.filter((n) => n.next.length > 1);
+    assert.ok(forks.length >= 3, `seed ${seed}: only ${forks.length} forks`);
+    for (const f of forks) {
+      const infos = f.next.map((t) => routeInfo(b, t));
+      assert.ok(infos.every((x) => x.len >= 1 && x.name));
+      assert.ok(new Set(infos.map((x) => x.key)).size === infos.length, "fork options are distinct routes");
+    }
+    // 店の上で、キャンディがあれば寄り道を提案される
+    const shop = b.nodes.find((n) => n.type === "shop");
+    s.girl.node = shop.id;
+    s.candy = 20;
+    assert.equal(G.stopOffer(s)?.kind, "shop");
+    s.candy = 0;
+    assert.equal(G.stopOffer(s), null);
   }
 });

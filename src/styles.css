@@ -88,14 +88,22 @@ button { font-family: inherit; color: inherit; }
 .slot.empty { opacity: 0.4; }
 @keyframes glow { 50% { box-shadow: 0 0 0 calc(var(--u) * 6) rgba(247, 168, 196, 0.15); } }
 
-.hud-diary { right: calc(var(--u) * 18); top: calc(var(--u) * 112); width: calc(var(--u) * 330); padding: calc(var(--u) * 10) calc(var(--u) * 16) calc(var(--u) * 12); font-size: calc(var(--u) * 15); }
-.diary-head { font-weight: 800; color: var(--pink-d); letter-spacing: 0.15em; display: flex; justify-content: space-between; align-items: center; }
-#log { list-style: none; margin: calc(var(--u) * 6) 0 0; padding: 0; max-height: calc(var(--u) * 230); overflow: hidden; display: flex; flex-direction: column-reverse; -webkit-mask-image: linear-gradient(to top, #000 75%, transparent); mask-image: linear-gradient(to top, #000 75%, transparent); }
+/* 夢日記：盤面にかからない下中央の帯。ふだんは最新3行、ひらくと上にのびる */
+.hud-diary {
+  left: calc(var(--u) * 724); right: calc(var(--u) * 296); bottom: calc(var(--u) * 14);
+  padding: calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * 9); font-size: calc(var(--u) * 15);
+  display: flex; gap: calc(var(--u) * 12); align-items: flex-end; z-index: 5;
+}
+.diary-head { font-weight: 800; color: var(--pink-d); letter-spacing: 0.15em; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 4); writing-mode: horizontal-tb; flex: none; }
+#log { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; height: calc(var(--u) * 70); overflow: hidden; display: flex; flex-direction: column-reverse; -webkit-mask-image: linear-gradient(to top, #000 70%, transparent); mask-image: linear-gradient(to top, #000 70%, transparent); }
+#log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-diary.open #log { height: auto; max-height: calc(var(--u) * 360); overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
+.hud-diary.open #log li { white-space: normal; }
 #log li { padding: calc(var(--u) * 3) 0; border-bottom: 1px dotted rgba(138, 113, 147, 0.3); line-height: 1.45; animation: logIn 0.4s; }
 #log li .t { color: var(--ink-soft); font-size: 0.8em; margin-right: 0.4em; }
 #log li.good { color: var(--good); }
 #log li.bad { color: var(--bad); }
-.hud-diary.closed #log { display: none; }
+
 @keyframes logIn { from { opacity: 0; transform: translateX(calc(var(--u) * 14)); } }
 
 .hud-dice { position: absolute; right: calc(var(--u) * 24); bottom: calc(var(--u) * 18); display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--u) * 10); }
@@ -128,7 +136,7 @@ button { font-family: inherit; color: inherit; }
 .roll-btn.ready { animation: breathe 2.2s infinite; }
 @keyframes breathe { 50% { transform: scale(1.04); } }
 
-.hud-tools { position: absolute; left: 50%; top: calc(var(--u) * 16); transform: translateX(-50%); display: flex; gap: calc(var(--u) * 8); }
+.hud-tools { position: absolute; right: calc(var(--u) * 22); top: calc(var(--u) * 106); display: flex; gap: calc(var(--u) * 8); }
 .mini { border: none; background: rgba(255, 255, 255, 0.85); border-radius: calc(var(--u) * 10); cursor: pointer; font-size: calc(var(--u) * 16); padding: calc(var(--u) * 2) calc(var(--u) * 8); color: var(--ink); }
 .mini.round { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; font-size: calc(var(--u) * 20); font-weight: 800; box-shadow: 0 2px 8px rgba(110, 60, 120, 0.3); }
 .mini.round.off { opacity: 0.45; text-decoration: line-through; }
@@ -297,3 +305,4 @@ button { font-family: inherit; color: inherit; }
 
 .fade { position: absolute; inset: 0; background: #120c1d; opacity: 0; pointer-events: none; z-index: 60; transition: opacity 0.7s; }
 .fade.on { opacity: 1; pointer-events: auto; }
+.tip-route { opacity: 0.85; font-size: 0.92em; }

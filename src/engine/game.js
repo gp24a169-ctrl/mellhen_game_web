@@ -5,7 +5,7 @@
 // 各関数は {fx, asks} を返す。asks は UI に選ばせる「問い」（出来事・遭遇・店など）。
 import {
   BEDROOM, FLOORS, DAYDREAM_FLOOR, WOLF_KINDS, ITEMS, SHOP_STOCK, MATERIALS, SHELTERS, CANDY_HOUSE_COST,
-  MIDNIGHT, WAKE_TIME, MIN_PER_TURN, FLOOR_TARGET_TURNS,
+  MIDNIGHT, WAKE_TIME, MIN_PER_TURN, FLOOR_TARGET_TURNS, SPACES, GIFT_ITEMS,
 } from "./data.js";
 import { makeRng, rand, int, pick, chance, weighted, shuffle } from "./rng.js";
 import { generateBoard, pathTo, bfs, nodesWithin, undirectedDistance, forwardDistance } from "./board.js";
@@ -208,6 +208,22 @@ export function nextOptions(s) {
   return s.board.nodes[s.girl.node].next;
 }
 
+/**
+ * 通りがかったマスで寄り道できるか（店・建築地・お菓子の家の土台）。
+ * 寄れるなら、そこで移動を止めて land してよい。
+ * @returns {null | {kind: string, name: string, text: string}}
+ */
+export function stopOffer(s) {
+  const nd = s.board.nodes[s.girl.node];
+  if (nd.type === "shop" && shopItems(s).some((x) => x.ok))
+    return { kind: "shop", name: SPACES.shop.name, text: "ヤギの行商人が手をふっている。\nここで止まって買い物をする？" };
+  if (nd.type === "build" && buildOptions(s).some((x) => x.ok))
+    return { kind: "build", name: SPACES.build.name, text: "素材がそろっている。\nここで止まって小屋を建てる？" };
+  if (nd.type === "witch" && candyHouseStatus(s).ok)
+    return { kind: "witch", name: SPACES.witch.name, text: "お菓子の家の材料がそろっている。\nここで止まって建てる？" };
+  return null;
+}
+
 /** 1マス進む。通過時の拾得（星・子羊）を処理し、扉の前なら door を問う */
 export function stepGirl(s, to) {
   const o = newOut();
@@ -305,6 +321,13 @@ export function land(s) {
         addSheep(s, o, 1, "囲いの中で待っていた羊が、群れに加わった。");
         o.fx.push({ t: "retype", node: here });
       } else say(s, o, "囲いはからっぽ。");
+      break;
+    }
+    case "gift": {
+      const id = pick(s.rng, GIFT_ITEMS);
+      if (addItem(s, o, id)) say(s, o, `悪夢のすきまに、おくりものが眠っていた。${ITEMS[id].name}を手に入れた！`, "good");
+      nd.type = "clover"; // 一度きり
+      o.fx.push({ t: "retype", node: here });
       break;
     }
     case "shop": o.asks.push({ kind: "shop" }); break;

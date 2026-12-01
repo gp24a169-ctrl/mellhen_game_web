@@ -1,6 +1,6 @@
 // ゆめひつじ — 画面遷移・HUD・ダイアログ・ターン進行
 import * as G from "./engine/game.js";
-import { BEDROOM, ENDINGS, ITEMS, MATERIALS, SPACES, WOLF_KINDS, SHELTERS, TODAY_LINES, CANDY_HOUSE_COST, fmtTime } from "./engine/data.js";
+import { BEDROOM, ENDINGS, ITEMS, MATERIALS, SPACES, ROUTES, WOLF_KINDS, SHELTERS, TODAY_LINES, CANDY_HOUSE_COST, fmtTime } from "./engine/data.js";
 import { eventById } from "./engine/events.js";
 import { IMG, loadAll, url } from "./ui/assets.js";
 import { createRenderer } from "./ui/renderer.js";
@@ -261,15 +261,15 @@ function updateHud() {
 function renderLog() {
   const ol = $("#log");
   ol.innerHTML = S.log
-    .slice(-9)
+    .slice(-30)
     .reverse()
     .map((l) => `<li class="${l.tone}"><span class="t">${fmtTime(l.t)}</span>${esc(l.text)}</li>`)
     .join("");
 }
 
 $("#diaryToggle").onclick = () => {
-  $("#diary").classList.toggle("closed");
-  $("#diaryToggle").textContent = $("#diary").classList.contains("closed") ? "▸" : "▾";
+  const open = $("#diary").classList.toggle("open");
+  $("#diaryToggle").textContent = open ? "とじる" : "ひらく";
 };
 
 // ツールチップ
@@ -310,6 +310,8 @@ R.onHover = (info, ev) => {
     const n = S.board.nodes[info.node];
     const sp = SPACES[n.type];
     lines.push(`<b>${sp.name}</b>${sp.desc ? `<br>${sp.desc}` : ""}`);
+    const rt = n.route && n.route !== "loop" ? ROUTES[n.route] : null;
+    if (rt) lines.push(`<span class="tip-route">〔${rt.name}〕${rt.hint}</span>`);
     if (n.type === "door") lines.push(`星のかけら ${S.shards}/${S.shardsNeed}`);
     if (S.star === n.id) lines.push("★ 星のかけらがある（通るだけで拾える）");
     if (n.type === "pen" && S.penUsed.includes(n.id)) lines.push("（もうからっぽ）");
@@ -514,7 +516,7 @@ async function playerTurn() {
     const opts = G.nextOptions(S);
     let to = opts[0];
     if (opts.length > 1) {
-      await tip("fork", "分かれ道", "光っているマスをクリック（または 1 / 2 キー）して、進む方向を選びます。\n紫色の道は近道。");
+      await tip("fork", "分かれ道", "光っているマスをクリック（または 1 / 2 キー）して、進む方向を選びます。\n紫は近道、緑は花の小道、橙はがらくた道、赤は悪夢の小道（おくりもの付き）、藍はふしぎの小道。\nマスにマウスを乗せると道の説明が出ます。");
       toast("分かれ道：進む方向をクリック");
       to = await R.pickNode(opts);
     }
@@ -528,6 +530,11 @@ async function playerTurn() {
         await floorTransition();
         return;
       }
+    }
+    // 通りがかりの店・建築地に寄り道するか
+    if (i < r.num - 1) {
+      const offer = G.stopOffer(S);
+      if (offer && (await askStop(offer, r.num - 1 - i))) break;
     }
   }
   $("#stepsLeft").textContent = "";
@@ -687,6 +694,18 @@ async function witchModal() {
     banner("お菓子の家 完成！");
     await showResult(card, "ビスケットの壁、アイシングの屋根、キャンディの窓。\n魔女は「あら」と目を丸くして、どこかへ消えた。");
   } else closeModal();
+}
+
+async function askStop(offer, left) {
+  const { i } = await choiceCard({
+    kicker: "寄り道",
+    title: offer.name,
+    text: `${offer.text}\n（残りの ${left} マスは進まない）`,
+    portrait: iconImg(offer.kind === "shop" ? "candy" : offer.kind === "witch" ? "sugar" : "brick"),
+    choices: [{ label: "ここで止まる", primary: true }, { label: "通りすぎる" }],
+  });
+  closeModal();
+  return i === 0;
 }
 
 async function askDoor() {
